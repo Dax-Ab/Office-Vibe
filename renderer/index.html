@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OfficeVibe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="title-bar">
+    <div class="title-bar-drag-region">OfficeVibe</div>
+    <div class="title-bar-controls">
+      <button id="minimize-btn" class="title-bar-btn">−</button>
+      <button id="close-btn" class="title-bar-btn">×</button>
+    </div>
+  </div>
+
+  <!-- Main Application Container -->
+  <div class="app-container">
+    
+    <!-- Landing Screen -->
+    <div id="landing-screen" class="screen">
+      <h1>Welcome to OfficeVibe</h1>
+      <div class="profile-section">
+        <input 
+          id="username-input" 
+          type="text" 
+          placeholder="Enter your name" 
+          maxlength="20"
+        />
+        <div class="avatar-grid" id="avatar-grid">
+          <!-- Avatar buttons will be added here -->
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button id="chat-btn" class="btn-primary" disabled>💬 Team Chat</button>
+        <button id="trivia-btn" class="btn-primary" disabled>🎮 Trivia Game</button>
+      </div>
+    </div>
+
+    <!-- Team Chat Screen -->
+    <div id="chat-screen" class="screen hidden">
+      <div class="chat-header">
+        <button id="back-from-chat" class="btn-secondary">← Back</button>
+        <h2>Team Chat</h2>
+        <button id="clear-chat" class="btn-secondary">Clear Chat</button>
+      </div>
+      <div id="message-list" class="message-list">
+        <!-- Messages will be rendered here -->
+      </div>
+      <div class="message-input-container">
+        <input 
+          id="message-input" 
+          type="text" 
+          placeholder="Type a message..." 
+          maxlength="500"
+        />
+        <button id="send-btn" class="btn-primary">Send</button>
+      </div>
+    </div>
+
+    <!-- Trivia Game Screen -->
+    <div id="trivia-screen" class="screen hidden">
+      
+      <!-- Playing State -->
+      <div id="trivia-playing" class="trivia-state">
+        <div class="trivia-header">
+          <span>Question <span id="question-num">1</span>/10</span>
+          <span>Score: <span id="current-score">0</span></span>
+        </div>
+        <div class="timer-bar-container">
+          <div id="timer-bar" class="timer-bar timer-green"></div>
+        </div>
+        <div id="question-text" class="question-text"></div>
+        <div id="answer-options" class="answer-options">
+          <!-- Answer buttons will be added here -->
+        </div>
+      </div>
+
+      <!-- Results State -->
+      <div id="trivia-results" class="trivia-state hidden">
+        <h2>Game Over!</h2>
+        <div class="final-score">
+          <span id="final-score-value">0</span> / 100
+        </div>
+        <p id="score-message"></p>
+        <div id="leaderboard-display" class="leaderboard">
+          <h3>🏆 Leaderboard</h3>
+          <div id="leaderboard-list">
+            <!-- Leaderboard entries will be rendered here -->
+          </div>
+        </div>
+        <div class="result-buttons">
+          <button id="play-again-btn" class="btn-primary">Play Again</button>
+          <button id="back-from-trivia" class="btn-secondary">Back to Home</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

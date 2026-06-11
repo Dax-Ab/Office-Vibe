@@ -1,0 +1,540 @@
+/* ============================================================================
+   OfficeVibe - CSS Stylesheet
+   ============================================================================ */
+
+/* CSS Variables - Color Palette and Design System */
+:root {
+  /* Colors */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --accent: #e94560;
+  --secondary: #0f3460;
+  --text-primary: #ffffff;
+  --text-muted: #a0a0a0;
+  --success: #4caf50;
+  --warning: #ffc107;
+  --error: #f44336;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 50%;
+  
+  /* Typography */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================================================================
+   Base Styles
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  user-select: none;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: var(--spacing-lg);
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: var(--spacing-md);
+}
+
+/* ============================================================================
+   Custom Title Bar
+   ============================================================================ */
+
+.title-bar {
+  height: 32px;
+  background-color: var(--bg-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--spacing-md);
+}
+
+.title-bar-drag-region {
+  flex: 1;
+  -webkit-app-region: drag;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.title-bar-controls {
+  display: flex;
+  -webkit-app-region: no-drag;
+}
+
+.title-bar-btn {
+  width: 46px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.title-bar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+#close-btn:hover {
+  background-color: var(--error);
+}
+
+/* ============================================================================
+   Application Container
+   ============================================================================ */
+
+.app-container {
+  height: calc(100vh - 32px);
+  overflow: hidden;
+}
+
+.screen {
+  height: 100%;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: filter 0.2s;
+}
+
+.btn-secondary:hover {
+  filter: brightness(1.2);
+}
+
+/* ============================================================================
+   Landing Screen
+   ============================================================================ */
+
+#landing-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-section {
+  background: var(--bg-secondary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+  width: 100%;
+  max-width: 500px;
+}
+
+#username-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+#username-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.avatar-btn {
+  width: 60px;
+  height: 60px;
+  font-size: 2rem;
+  background: var(--bg-primary);
+  border: 3px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.avatar-btn:hover {
+  transform: scale(1.1);
+}
+
+.avatar-btn.selected {
+  border-color: var(--accent);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+/* ============================================================================
+   Team Chat Screen
+   ============================================================================ */
+
+#chat-screen {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-height: calc(100vh - 250px);
+}
+
+.message {
+  display: flex;
+  gap: var(--spacing-sm);
+  max-width: 70%;
+}
+
+.message-own {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-other {
+  align-self: flex-start;
+}
+
+.message-avatar {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.message-content {
+  background: var(--secondary);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+}
+
+.message-own .message-content {
+  background: var(--accent);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 var(--radius-lg);
+}
+
+.message-other .message-content {
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 0;
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xs);
+  gap: var(--spacing-md);
+}
+
+.message-username {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.message-timestamp {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.message-text {
+  font-size: 1rem;
+  word-wrap: break-word;
+}
+
+.message-input-container {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+#message-input {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+#message-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ============================================================================
+   Trivia Game Screen
+   ============================================================================ */
+
+#trivia-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.trivia-state {
+  width: 100%;
+  max-width: 700px;
+}
+
+.trivia-state.hidden {
+  display: none;
+}
+
+.trivia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.timer-bar-container {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-lg);
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  transition: width 0.1s linear, background-color 0.3s;
+  border-radius: var(--radius-sm);
+}
+
+.timer-green {
+  background: var(--success);
+}
+
+.timer-yellow {
+  background: var(--warning);
+}
+
+.timer-red {
+  background: var(--error);
+}
+
+.question-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+}
+
+.answer-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+.answer-btn {
+  padding: var(--spacing-lg);
+  font-size: 1rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  text-align: left;
+}
+
+.answer-btn:hover:not(:disabled) {
+  transform: translateX(8px);
+  border-color: var(--accent);
+}
+
+.answer-btn:disabled {
+  cursor: not-allowed;
+}
+
+.answer-btn.correct {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.answer-btn.incorrect {
+  background: var(--error);
+  border-color: var(--error);
+}
+
+/* Results Screen */
+
+#trivia-results {
+  text-align: center;
+}
+
+.final-score {
+  font-size: 4rem;
+  font-weight: bold;
+  color: var(--accent);
+  margin: var(--spacing-lg) 0;
+}
+
+#score-message {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+.leaderboard {
+  background: var(--bg-secondary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.leaderboard h3 {
+  margin-bottom: var(--spacing-lg);
+}
+
+#leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.leaderboard-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+}
+
+.leaderboard-rank {
+  font-size: 1.5rem;
+  font-weight: bold;
+  min-width: 50px;
+}
+
+.leaderboard-avatar {
+  font-size: 1.5rem;
+}
+
+.leaderboard-username {
+  flex: 1;
+  font-weight: 600;
+}
+
+.leaderboard-score {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.result-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+/* ============================================================================
+   Scrollbar Styling
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

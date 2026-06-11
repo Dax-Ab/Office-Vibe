@@ -1,0 +1,48 @@
+{
+  "name": "officevibe",
+  "version": "1.0.0",
+  "description": "OfficeVibe - A Windows Desktop application for team interaction with chat and trivia games",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "electron",
+    "team",
+    "chat",
+    "trivia",
+    "desktop"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@fast-check/vitest": "^0.1.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "jsdom": "^29.1.1",
+    "vitest": "^1.0.0"
+  },
+  "build": {
+    "appId": "com.officevibe.app",
+    "productName": "OfficeVibe",
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
